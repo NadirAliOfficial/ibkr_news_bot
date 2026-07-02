@@ -474,7 +474,7 @@ class Trader:
             t1 = self.ib.placeOrder(c, tpo)
             time.sleep(0.2)  # slight delay to avoid IBKR pacing
             t2 = self.ib.placeOrder(c, slo)
-            time.sleep(0.2)     
+            time.sleep(0.2)
 
             self.store.save_order(pid, None, symbol, "BUY", qty, entry, tp, sl, "Submitted", reason)
             self.store.save_order(t1.order.orderId, pid, symbol, "SELL", qty, tp, tp, sl, "Submitted", "tp_child")
@@ -605,7 +605,7 @@ class Engine(threading.Thread):
         except Exception as e:
             self.log.warning(f"P&L read failed: {e}")
             return 0.0
-        
+
     # For testing: manual news injection`
     def inject_news(self, symbol: str, title: str):
         """Manually inject a fake news event (for testing)."""
@@ -671,7 +671,7 @@ class Engine(threading.Thread):
     def _on_news(self, item: dict):
         """
         Handle incoming Benzinga WebSocket messages in real-time.
-        Logs every news event, matches watchlist symbols, 
+        Logs every news event, matches watchlist symbols,
         filters by keywords, and triggers trades.
         """
         try:
@@ -1262,7 +1262,7 @@ class MainWindow(QMainWindow):
         save_config(cfg, CONFIG_PATH)
 
         if not cfg.benzinga_api_key:
-            QMessageBox.warning(self, "Benzinga API Key", 
+            QMessageBox.warning(self, "Benzinga API Key",
                                 "Please enter your Benzinga API key in Sessions tab.")
             return
 
