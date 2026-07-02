@@ -1012,10 +1012,10 @@ class MainWindow(QMainWindow):
         save_config(cfg, CONFIG_PATH)
 
         if not cfg.benzinga_api_key:
-            QMessageBox.warning(self, "Benzinga API Key", 
+            QMessageBox.warning(self, "Benzinga API Key",
                                 "Please enter your Benzinga API key in Sessions tab.")
             return
-        
+
         ib = IB()
 
         try:
@@ -1024,13 +1024,13 @@ class MainWindow(QMainWindow):
             test_ib.connect(cfg.ibkr_host, cfg.ibkr_port, cfg.ibkr_client_id, readonly=False)
             test_ib.disconnect()
         except Exception as e:
-            QMessageBox.warning(self, "IBKR Connection Error", 
+            QMessageBox.warning(self, "IBKR Connection Error",
                                 f"Failed to connect to IBKR:\n{e}")
             return
 
         # Launch engine thread
         self.engine = Engine(cfg, self.logger, self.store)
-        self.engine._ib = ib 
+        self.engine._ib = ib
         self.engine.start()
         self._ui_update_state(running=True)
         self.logger.info("✅ Engine started.")
@@ -1055,4 +1055,4 @@ if __name__ == "__main__":
 
 
 
-# By Team Nadir Ali Khan 
+# By Team Nadir Ali Khan
