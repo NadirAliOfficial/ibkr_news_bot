@@ -370,7 +370,7 @@ class KeywordMatcher:
                 matches.append(kw)
         return matches
 
-    
+
 
 # --- Order sanitation helper ---
 from ib_insync import Order
@@ -502,7 +502,7 @@ class Trader:
             t1 = self.ib.placeOrder(c, tpo)
             time.sleep(0.2)  # slight delay to avoid IBKR pacing
             t2 = self.ib.placeOrder(c, slo)
-            time.sleep(0.2)     
+            time.sleep(0.2)
 
             self.store.save_order(pid, None, symbol, "BUY", qty, entry, tp, sl, "Submitted", reason)
             self.store.save_order(t1.order.orderId, pid, symbol, "SELL", qty, tp, tp, sl, "Submitted", "tp_child")
@@ -637,8 +637,8 @@ class Engine(threading.Thread):
         except Exception as e:
             self.log.warning(f"P&L read failed: {e}")
             return 0.0
-        
-    
+
+
     def _process_pending_news(self):
         """Every few seconds, read stored news, filter and trade."""
         try:
@@ -666,7 +666,7 @@ class Engine(threading.Thread):
             self.store.conn.commit()
         except Exception as e:
             self.log.error(f"_process_pending_news error: {e}")
-    
+
     def _safe_trade(self, sym, matches):
         """Run trade logic from main loop safely."""
         try:
@@ -1244,10 +1244,10 @@ class MainWindow(QMainWindow):
         save_config(cfg, CONFIG_PATH)
 
         if not cfg.benzinga_api_key:
-            QMessageBox.warning(self, "Benzinga API Key", 
+            QMessageBox.warning(self, "Benzinga API Key",
                                 "Please enter your Benzinga API key in Sessions tab.")
             return
-        
+
         ib = IB()
 
         try:
@@ -1256,7 +1256,7 @@ class MainWindow(QMainWindow):
             test_ib.connect(cfg.ibkr_host, cfg.ibkr_port, cfg.ibkr_client_id, readonly=False)
             test_ib.disconnect()
         except Exception as e:
-            QMessageBox.warning(self, "IBKR Connection Error", 
+            QMessageBox.warning(self, "IBKR Connection Error",
                                 f"Failed to connect to IBKR:\n{e}")
             return
 
